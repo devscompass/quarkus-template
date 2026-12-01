@@ -2,7 +2,7 @@ name: quarkustemplate
 
 services:
   db:
-    image: docker.io/library/postgres:18
+    image: docker.io/library/postgres:19
     container_name: quarkustemplate_db
     restart: unless-stopped
     environment:
