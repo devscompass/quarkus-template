@@ -1,5 +1,6 @@
 package com.devscompass.quarkustemplate.api.rest.common;
 
+import com.devscompass.quarkustemplate.dto.error.ErrorResponse;
 import com.devscompass.quarkustemplate.exceptions.ConflictException;
 import io.vertx.core.json.Json;
 import io.vertx.core.json.JsonObject;
@@ -10,6 +11,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.Provider;
 import org.hibernate.HibernateException;
 import org.jboss.resteasy.reactive.ClientWebApplicationException;
+import org.jboss.resteasy.reactive.RestResponse;
 import org.jboss.resteasy.reactive.common.NotImplementedYet;
 import org.jboss.resteasy.reactive.server.ServerExceptionMapper;
 import org.slf4j.Logger;
@@ -21,13 +23,13 @@ public class ExceptionMapper {
   private static final Logger LOG = LoggerFactory.getLogger(ExceptionMapper.class);
 
   @ServerExceptionMapper(NotFoundException.class)
-  public Response handleNotFound(NotFoundException e) {
-    return ResponseUtils.handleFailure(Response.Status.NOT_FOUND, e.getMessage());
+  public RestResponse<ErrorResponse> handleNotFound(NotFoundException e) {
+    return RestResponseUtils.handleFailure(Response.Status.NOT_FOUND, e.getMessage());
   }
 
   @ServerExceptionMapper(ConflictException.class)
-  public Response handleConflict(ConflictException e) {
-    return ResponseUtils.handleFailure(Response.Status.CONFLICT, e.getMessage());
+  public RestResponse<ErrorResponse> handleConflict(ConflictException e) {
+    return RestResponseUtils.handleFailure(Response.Status.CONFLICT, e.getMessage());
   }
 
   @ServerExceptionMapper({
@@ -35,22 +37,23 @@ public class ExceptionMapper {
     BadRequestException.class,
     HibernateException.class
   })
-  public Response handleBadRequest(Throwable e) {
-    return ResponseUtils.handleFailure(Response.Status.BAD_REQUEST, e.getMessage());
+  public RestResponse<ErrorResponse> handleBadRequest(Throwable e) {
+    return RestResponseUtils.handleFailure(Response.Status.BAD_REQUEST, e.getMessage());
   }
 
   @ServerExceptionMapper(NotAllowedException.class)
-  public Response handleMethodNotAllowed(NotAllowedException e) {
-    return ResponseUtils.handleFailure(Response.Status.METHOD_NOT_ALLOWED, e.getMessage());
+  public RestResponse<ErrorResponse> handleMethodNotAllowed(NotAllowedException e) {
+    return RestResponseUtils.handleFailure(Response.Status.METHOD_NOT_ALLOWED, e.getMessage());
   }
 
   @ServerExceptionMapper(NotImplementedYet.class)
-  public Response handleNotImplemented(NotImplementedYet e) {
-    return ResponseUtils.handleFailure(Response.Status.NOT_IMPLEMENTED, e.getMessage());
+  public RestResponse<ErrorResponse> handleNotImplemented(NotImplementedYet e) {
+    return RestResponseUtils.handleFailure(Response.Status.NOT_IMPLEMENTED, e.getMessage());
   }
 
   @ServerExceptionMapper(ClientWebApplicationException.class)
-  public Response handleClientWebApplicationException(ClientWebApplicationException e) {
+  public RestResponse<ErrorResponse> handleClientWebApplicationException(
+      ClientWebApplicationException e) {
     LOG.error("handleClientWebApplicationException: ", e);
     int status = e.getResponse().getStatus();
     String raw = e.getResponse().readEntity(String.class);
@@ -73,12 +76,12 @@ public class ExceptionMapper {
     } catch (Exception ex) {
       message = raw;
     }
-    return ResponseUtils.handleFailure(Response.Status.fromStatusCode(status), message);
+    return RestResponseUtils.handleFailure(Response.Status.fromStatusCode(status), message);
   }
 
   @ServerExceptionMapper(Throwable.class)
-  public Response handleServiceUnavailable(Throwable e) {
+  public RestResponse<ErrorResponse> handleServiceUnavailable(Throwable e) {
     LOG.error("Unexpected error: ", e);
-    return ResponseUtils.handleFailure(Response.Status.SERVICE_UNAVAILABLE, e.getMessage());
+    return RestResponseUtils.handleFailure(Response.Status.SERVICE_UNAVAILABLE, e.getMessage());
   }
 }

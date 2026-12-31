@@ -1,6 +1,6 @@
 package com.devscompass.quarkustemplate.api.rest.ping;
 
-import com.devscompass.quarkustemplate.api.rest.common.ResponseUtils;
+import com.devscompass.quarkustemplate.api.rest.common.RestResponseUtils;
 import com.devscompass.quarkustemplate.service.ping.PingService;
 import io.smallrye.mutiny.Uni;
 import jakarta.inject.Inject;
@@ -8,7 +8,7 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+import org.jboss.resteasy.reactive.RestResponse;
 
 @Path("/ping")
 public class PingResource {
@@ -22,7 +22,7 @@ public class PingResource {
 
   @GET
   @Produces(MediaType.TEXT_PLAIN)
-  public Uni<Response> ping() {
-    return service.ping().map(ResponseUtils::handleSuccess);
+  public Uni<RestResponse<String>> ping() {
+    return service.ping().map(RestResponseUtils::handleSuccess);
   }
 }
