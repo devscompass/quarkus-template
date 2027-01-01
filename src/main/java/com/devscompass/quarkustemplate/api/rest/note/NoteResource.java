@@ -1,7 +1,9 @@
 package com.devscompass.quarkustemplate.api.rest.note;
 
-import com.devscompass.quarkustemplate.api.rest.common.ResponseUtils;
+import com.devscompass.quarkustemplate.api.rest.common.RestResponseUtils;
 import com.devscompass.quarkustemplate.dto.note.NoteCreateDTO;
+import com.devscompass.quarkustemplate.dto.note.NoteDTO;
+import com.devscompass.quarkustemplate.dto.note.NoteSummaryDTO;
 import com.devscompass.quarkustemplate.dto.note.NoteUpdateDTO;
 import com.devscompass.quarkustemplate.service.note.NoteService;
 import io.smallrye.mutiny.Uni;
@@ -15,8 +17,9 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
+import java.util.List;
+import org.jboss.resteasy.reactive.RestResponse;
 
 @Path("/v1/note")
 public class NoteResource {
@@ -32,26 +35,26 @@ public class NoteResource {
 
   @GET
   @Produces(MediaType.APPLICATION_JSON)
-  public Uni<Response> listNotes() {
-    return service.listNotes().map(ResponseUtils::handleSuccess);
+  public Uni<RestResponse<List<NoteSummaryDTO>>> listNotes() {
+    return service.listNotes().map(RestResponseUtils::handleSuccess);
   }
 
   @GET
   @Path("/{id}")
   @Produces(MediaType.APPLICATION_JSON)
-  public Uni<Response> getNoteById(@PathParam("id") String id) {
-    return service.getNoteById(id).map(ResponseUtils::handleSuccess);
+  public Uni<RestResponse<NoteDTO>> getNoteById(@PathParam("id") String id) {
+    return service.getNoteById(id).map(RestResponseUtils::handleSuccess);
   }
 
   @POST
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
-  public Uni<Response> createNote(NoteCreateDTO dto) {
+  public Uni<RestResponse<NoteDTO>> createNote(NoteCreateDTO dto) {
     return service
         .createNote(dto)
         .map(
             res ->
-                ResponseUtils.handleCreated(
+                RestResponseUtils.handleCreated(
                     res, uriInfo.getRequestUriBuilder().path(res.id()).build()));
   }
 
@@ -59,13 +62,13 @@ public class NoteResource {
   @Path("/{id}")
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
-  public Uni<Response> updateNote(@PathParam("id") String id, NoteUpdateDTO dto) {
-    return service.updateNote(id, dto).map(ResponseUtils::handleSuccess);
+  public Uni<RestResponse<NoteDTO>> updateNote(@PathParam("id") String id, NoteUpdateDTO dto) {
+    return service.updateNote(id, dto).map(RestResponseUtils::handleSuccess);
   }
 
   @DELETE
   @Path("/{id}")
-  public Uni<Response> deleteNote(@PathParam("id") String id) {
-    return service.deleteNote(id).map(ignored -> ResponseUtils.handleDeleted());
+  public Uni<RestResponse<Void>> deleteNote(@PathParam("id") String id) {
+    return service.deleteNote(id).map(ignored -> RestResponseUtils.handleDeleted());
   }
 }

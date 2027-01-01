@@ -10,6 +10,13 @@
   <description>${project.artifactId}</description>
   <url>https://github.com/devscompass/quarkus-template</url>
 
+  <developers>
+    <developer>
+      <name>Bhavyai Gupta</name>
+      <email>zbhavyai@gmail.com</email>
+    </developer>
+  </developers>
+
   <properties>
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
     <maven.compiler.release>25</maven.compiler.release>
@@ -75,6 +82,11 @@
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
+    </dependency>
+    <!-- support for openapi -->
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-smallrye-openapi</artifactId>
     </dependency>
     <!-- support for junit tests -->
     <dependency>

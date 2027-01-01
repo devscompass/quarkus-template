@@ -13,6 +13,7 @@ A **starter template** for building backend applications with [Quarkus](https://
 - :gear: [Hibernate Reactive](https://hibernate.org/reactive/) for fully non-blocking database access
 - :elephant: [PostgreSQL](https://www.postgresql.org/) as the production-ready relational database
 - :luggage: [Flyway](https://www.red-gate.com/products/flyway/community/) for version-controlled database migrations
+- :scroll: [SmallRye OpenAPI](https://github.com/smallrye/smallrye-open-api) for OpenAPI documentation
 - :open_file_folder: Defined project structure with ready-to-use [`application.properties`](src/main/resources/application.properties)
 - :test_tube: [JUnit](https://junit.org/) unit tests to keep code honest
 - :chart_with_upwards_trend: [Micrometer](https://micrometer.io/) for application metrics and observability
@@ -38,7 +39,10 @@ A **starter template** for building backend applications with [Quarkus](https://
    make init
    ```
 
-- Run the application in dev mode that enables live coding. Quarkus dev UI would be accessible at [http://127.0.0.1:8080/q/dev-ui/welcome](http://127.0.0.1:8080/q/dev-ui/welcome).
+- Run the application in dev mode that enables live coding. Access
+   - Quarkus dev UI at [http://127.0.0.1:8080/q/dev-ui/welcome](http://127.0.0.1:8080/q/dev-ui/welcome),
+   - Swagger UI at [http://127.0.0.1:8080/q/swagger](http://127.0.0.1:8080/q/swagger), and
+   - OpenAPI spec at [http://127.0.0.1:8080/q/openapi](http://127.0.0.1:8080/q/openapi)
 
    ```shell
    make dev
