@@ -42,7 +42,7 @@ A **starter template** for building backend applications with [Quarkus](https://
 - Run the application in dev mode that enables live coding. Access
    - Quarkus dev UI at [http://127.0.0.1:8080/q/dev-ui/welcome](http://127.0.0.1:8080/q/dev-ui/welcome),
    - Swagger UI at [http://127.0.0.1:8080/q/swagger](http://127.0.0.1:8080/q/swagger), and
-   - OpenAPI spec at [http://127.0.0.1:8080/q/openapi.yml](http://127.0.0.1:8080/q/openapi.yml)
+   - OpenAPI spec at [http://127.0.0.1:8080/q/openapi](http://127.0.0.1:8080/q/openapi)
 
    ```shell
    make dev
